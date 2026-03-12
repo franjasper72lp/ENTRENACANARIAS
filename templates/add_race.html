@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card">
+    <h2>Añadir Carrera</h2>
+
+    <form method="POST">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+        Nombre:<br>
+        <input type="text" name="name" required><br><br>
+
+        Fecha:<br>
+        <input type="date" name="date" required><br><br>
+
+        Distancia (km):<br>
+        <input type="number" step="0.1" name="distance" required><br><br>
+
+        Desnivel (m+):<br>
+        <input type="number" name="elevation" required><br><br>
+
+        Prioridad:<br>
+        <select name="priority">
+            <option value="A">A - Principal</option>
+            <option value="B">B - Secundaria</option>
+            <option value="C">C - Test</option>
+        </select><br><br>
+
+        Link oficial:<br>
+        <input type="text" name="link"><br><br>
+
+        <button type="submit">Guardar Carrera</button>
+    </form>
+</div>
+{% endblock %}

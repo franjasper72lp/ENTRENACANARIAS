@@ -1,0 +1,14 @@
+<h2>Introducir Métricas - {{ athlete.name }}</h2>
+
+<form method="POST">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+    FC reposo: <input type="number" name="fc_rest"><br><br>
+    FC máxima: <input type="number" name="fc_max"><br><br>
+
+    Tiempo 1km (minutos decimales): <input type="number" step="0.01" name="km_test_time"><br><br>
+    FC media test: <input type="number" name="km_test_fc_avg"><br><br>
+    FC máxima test: <input type="number" name="km_test_fc_max"><br><br>
+
+    <button type="submit">Guardar y calcular zonas</button>
+</form>

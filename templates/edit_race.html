@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card">
+    <h2>Editar Carrera</h2>
+
+    <form method="POST">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+
+        <label>Nombre:</label><br>
+        <input type="text" name="name" value="{{ race.name }}" required><br><br>
+
+        <label>Fecha:</label><br>
+        <input type="date" name="date" value="{{ race.date }}" required><br><br>
+
+        <label>Distancia (km):</label><br>
+        <input type="text" name="distance" value="{{ race.distance }}"><br><br>
+	<label>
+    	<input type="checkbox" name="is_primary"
+           {% if race.is_primary %}checked{% endif %}>
+   	 Carrera Objetivo Principal
+	</label>
+
+        <label>Desnivel (m+):</label><br>
+        <input type="text" name="elevation" value="{{ race.elevation }}"><br><br>
+
+        <button type="submit">Guardar Cambios</button>
+
+    </form>
+</div>
+{% endblock %}

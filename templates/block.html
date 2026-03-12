@@ -1,0 +1,160 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<div style="max-width:1200px; margin:40px auto; padding:0 20px;">
+
+    <!-- CABECERA SUPERIOR -->
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:30px;">
+
+        <div>
+            <a href="/athletes"
+               style="background:#F5A623; color:#0d1f3c; padding:10px 18px;
+                      border-radius:8px; text-decoration:none; font-weight:bold; margin-right:10px;">
+                ← Volver
+            </a>
+
+            <a href="/export_block_pdf/{{ athlete_id }}"
+               style="background:#22C55E; color:white; padding:10px 18px;
+                      border-radius:8px; text-decoration:none; font-weight:bold;">
+                📄 Exportar PDF
+            </a>
+        </div>
+
+        <div style="text-align:right;">
+            {% if weeks_to_race %}
+                <div style="font-size:14px; opacity:0.7;">
+                    {{ weeks_to_race }} semanas hasta objetivo
+                </div>
+            {% endif %}
+
+            <div style="font-size:28px; font-weight:bold; margin-top:4px;">
+                {% if phase == "BASE" %}
+                    <span style="color:#22C55E;">BASE</span>
+                {% elif phase == "BUILD" %}
+                    <span style="color:#F5A623;">BUILD</span>
+                {% elif phase == "PEAK" %}
+                    <span style="color:#EF4444;">PEAK</span>
+                {% else %}
+                    <span style="color:#60A5FA;">TAPER</span>
+                {% endif %}
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- PANEL OBJETIVO -->
+    <div style="background:#10294a; padding:22px; border-radius:10px;
+                margin-bottom:30px; box-shadow:0 6px 14px rgba(0,0,0,0.25);">
+
+        {% if primary_race %}
+            <h3 style="margin-top:0;">🎯 Objetivo Principal</h3>
+
+            <p style="font-size:18px; font-weight:bold; margin-bottom:6px;">
+                {{ primary_race.name }}
+            </p>
+
+            <p style="margin:4px 0;">
+                Fecha: {{ primary_race.date }}
+            </p>
+
+            <p style="margin:4px 0;">
+                Distancia: {{ primary_race.distance }} km |
+                Desnivel: {{ primary_race.elevation }} m+
+            </p>
+
+        {% else %}
+            <p>No hay carrera principal definida.</p>
+        {% endif %}
+
+    </div>
+
+
+    <!-- BLOQUE -->
+    <h2 style="margin-bottom:15px;">Bloque 4 Semanas</h2>
+
+    {% for week, sessions in weekly_sessions.items() %}
+
+<div style="background:#10294a; padding:20px; border-radius:12px;
+            margin-bottom:30px; box-shadow:0 6px 14px rgba(0,0,0,0.25);">
+
+    <!-- CABECERA SEMANA -->
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
+
+        <div>
+            <h3 style="margin:0;">Semana {{ week }}</h3>
+            <div style="opacity:0.7;">Fase: {{ phase }}</div>
+        </div>
+
+        <div style="text-align:right;">
+            <div style="font-size:18px; font-weight:bold;">
+                Carga total: {{ weekly_loads[week] }}
+            </div>
+
+            {% if loop.index == 4 %}
+                <div style="color:#60A5FA; font-weight:bold;">
+                    🔵 Semana de descarga
+                </div>
+            {% else %}
+                <div style="color:#F5A623;">
+                    🔴 Semana de carga
+                </div>
+            {% endif %}
+        </div>
+
+    </div>
+
+    <!-- TABLA SESIONES -->
+    <table style="width:100%; border-collapse:collapse;
+                  background:#0f2747; border-radius:8px; overflow:hidden;">
+
+        <thead style="background:#1f3c66;">
+            <tr>
+                <th style="padding:12px; text-align:left;">Tipo</th>
+                <th style="padding:12px; text-align:left;">Descripción</th>
+                <th style="padding:12px; text-align:center;">Duración</th>
+                <th style="padding:12px; text-align:center;">RPE</th>
+                <th style="padding:12px; text-align:center;">Carga</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for s in sessions %}
+            <tr style="border-bottom:1px solid #1f3c66;">
+                <td style="padding:10px;">{{ s.type }}</td>
+                <td style="padding:10px;">{{ s.description }}</td>
+                <td style="padding:10px; text-align:center;">{{ s.duration }} min</td>
+                <td style="padding:10px; text-align:center;">{{ s.rpe }}</td>
+                <td style="padding:10px; text-align:center;">{{ s.load }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+
+    </table>
+
+</div>
+
+{% endfor %}
+
+
+    <!-- BOTÓN GUARDAR -->
+    <form method="POST" action="/save_block/{{ athlete_id }}" style="margin-top:30px;">
+        <button type="submit"
+                style="background:#22C55E;
+                       color:white;
+                       padding:14px 22px;
+                       border:none;
+                       border-radius:8px;
+                       font-weight:bold;
+                       font-size:16px;
+                       cursor:pointer;
+                       box-shadow:0 4px 10px rgba(0,0,0,0.3);">
+            💾 Guardar Bloque
+        </button>
+    </form>
+
+</div>
+
+{% endblock %}

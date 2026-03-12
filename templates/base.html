@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ENTRENACANARIAS PRO HR</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='favicon.ico') }}">
+<body>
+
+<header class="header">
+    <div class="logo-container">
+        <img src="{{ url_for('static', filename='logo.png') }}" class="logo">
+        <div class="title-block">
+            <h1>ENTRENACANARIAS PRO</h1>
+            <span>Sistema Alto Rendimiento</span>
+        </div>
+    </div>
+
+    <nav class="menu">
+
+{% if session.get("user_id") %}
+
+    {% if session.get("role") == "coach" %}
+
+        <a href="{{ url_for('coach.dashboard') }}">Inicio</a>
+        <a href="{{ url_for('coach.athletes') }}">Atletas</a>
+        <a href="{{ url_for('coach.new_athlete') }}">Nuevo Atleta</a>
+        <a href="https://forms.gle/TU_FORMULARIO"
+            target="_blank"
+            class="btn btn-primary">
+
+             Enviar formulario atleta
+
+        </a>
+
+    {% elif session.get("role") == "athlete" %}
+
+        <a href="{{ url_for('athlete.athlete_panel') }}">Mi Panel</a>
+        <a href="{{ url_for('athlete.athlete_calendar') }}">Mi Calendario</a>
+
+    {% endif %}
+
+    <a href="{{ url_for('auth.logout') }}">Salir</a>
+
+{% else %}
+
+    <a href="{{ url_for('auth.login') }}">Login</a>
+
+{% endif %}
+
+</nav>
+</header>
+
+<main class="content">
+    {% block content %}{% endblock %}
+</main>
+
+</body>
+</html>

@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card">
+
+    <h2>📊 Dashboard Entrenador</h2>
+    <br>
+    <div class="card">
+
+    <h2>Panel de negocio</h2>
+
+    <p><strong>Atletas registrados:</strong> {{ total_athletes }}</p>
+
+    <p><strong>Usuarios activos:</strong> {{ active_users }}</p>
+
+    <p style="color:#4CAF50;">
+    <strong>Suscripciones activas:</strong> {{ active_subscriptions }}
+    </p>
+
+    <p style="color:#F44336;">
+    <strong>Cancelaciones:</strong> {{ cancelled_subscriptions }}
+    </p>
+
+    <p style="color:#F5A623;font-size:18px;">
+    <strong>Ingresos mensuales estimados:</strong> {{ monthly_revenue }} €
+    </p>
+
+</div>
+
+    <br>
+    
+    <div style="display:flex; gap:30px; margin-bottom:30px; flex-wrap:wrap;">
+
+        <div>
+            <h3>Total Atletas</h3>
+            <p style="font-size:24px;">{{ total_athletes }}</p>
+        </div>
+
+        <div>
+            <h3>Atletas Activos</h3>
+            <p style="font-size:24px;">{{ active_users }}</p>
+        </div>
+
+    </div>
+
+    <h3>🏁 Próximas Carreras Principales</h3>
+
+    {% for race in upcoming_races %}
+        <div style="margin-bottom:10px;">
+            <strong>{{ race.name }}</strong>
+            - {{ race.date }}
+        </div>
+    {% else %}
+        <p>No hay carreras principales configuradas.</p>
+    {% endfor %}
+
+</div>
+{% endblock %}

@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card">
+
+    <h2>Atletas</h2>
+
+    {% for athlete in athletes %}
+        <div style="margin-bottom:20px; padding:15px; border-bottom:1px solid rgba(255,255,255,0.1);">
+
+            <h3>👤 {{ athlete.name }}</h3>
+
+            <div style="margin-bottom:8px; color:#F5A623; font-weight:500;">
+                🏃 Modalidad: {{ athlete.modality or "No definida" }}
+            </div>
+
+            <div style="display:flex; gap:15px; flex-wrap:wrap; align-items:center;">
+
+                <a href="{{ url_for('coach.races', athlete_id=athlete.id) }}">Carreras</a>
+                <a href="{{ url_for('coach.block', athlete_id=athlete.id) }}">Generar Bloque</a>
+                <a href="{{ url_for('coach.history', athlete_id=athlete.id) }}">Historial</a>
+                <a href="{{ url_for('coach.edit_athlete', athlete_id=athlete.id) }}">Editar</a>
+                <a href="{{ url_for('coach.delete_athlete', athlete_id=athlete.id) }}"
+                   onclick="return confirm('¿Seguro que quieres eliminar este atleta?')"
+                   style="color:#FF5252;">
+                   Eliminar
+                </a>
+
+                {% if athlete.user %}
+                    {% if not athlete.user.is_active %}
+                        <a href="{{ url_for('coach.activate_user', user_id=athlete.user.id) }}"
+                           style="color:#4CAF50; font-weight:bold;">
+                           🔓 Activar
+                        </a>
+                    {% else %}
+                        <span style="color:#00C853; font-weight:bold;">
+                            ✅ Activo
+                        </span>
+                    {% endif %}
+                {% else %}
+                    <span style="color:#FFC107;">
+                        ⚠ Sin usuario
+                    </span>
+                {% endif %}
+
+            </div>
+
+        </div>
+    {% endfor %}
+
+</div>
+{% endblock %}

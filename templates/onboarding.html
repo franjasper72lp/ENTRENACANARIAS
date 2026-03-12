@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Siguiente paso | EntrenaCanarias</title>
+
+    <link rel="icon" type="image/x-icon" href="/static/favicon.ico">
+
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+
+    <style>
+        body {
+            background: #f8f9fa;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .box {
+            max-width: 850px;
+            margin: 80px auto;
+            background: white;
+            border-radius: 18px;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+            padding: 50px;
+        }
+
+        .brand {
+            color: #F5A623;
+            font-weight: bold;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .step-badge {
+            display: inline-block;
+            background: #111;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 30px;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .btn-main {
+            background: #F5A623;
+            border: none;
+            color: black;
+            font-weight: bold;
+        }
+
+        .btn-main:hover {
+            background: #de9716;
+            color: black;
+        }
+
+        .info-box {
+            background: #f4f4f4;
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="box">
+
+        <div class="brand">ENTRENACANARIAS</div>
+        <div class="step-badge">Paso final de alta</div>
+
+        <h1 class="mb-3">Pago completado correctamente</h1>
+
+        <p class="lead">
+            Ya formas parte de EntrenaCanarias.
+        </p>
+
+        <p>
+            Antes de empezar a entrenar, necesito que completes tu formulario inicial
+            para conocer tu nivel, disponibilidad, experiencia y objetivos.
+        </p>
+
+        <div class="info-box">
+            <strong>¿Para qué sirve este formulario?</strong>
+            <br><br>
+            Me permite personalizar tu planificación y adaptar tu carga de entrenamiento
+            a tu realidad actual.
+        </div>
+
+        <div class="mt-4">
+            <a href="{{ google_form_url }}"
+               target="_blank"
+               class="btn btn-main btn-lg me-3">
+               Completar formulario
+            </a>
+
+            <a href="{{ url_for('athlete.athlete_panel') }}"
+               class="btn btn-outline-dark btn-lg">
+               Ir a mi panel
+            </a>
+        </div>
+
+        <p class="mt-4 text-muted">
+            Consejo: completa primero el formulario. Así podré configurar tu planificación con más precisión.
+        </p>
+
+    </div>
+</div>
+
+</body>
+</html>

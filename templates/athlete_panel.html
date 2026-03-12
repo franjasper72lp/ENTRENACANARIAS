@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="card">
+
+<h2>Panel del Atleta</h2>
+
+<h3>{{ athlete.name }}</h3>
+
+<br>
+
+<h3>Próxima Carrera</h3>
+
+{% if next_race %}
+<p>
+<strong>{{ next_race.name }}</strong><br>
+{{ next_race.date }}
+</p>
+{% else %}
+<p>No hay carreras registradas</p>
+{% endif %}
+
+<hr>
+
+<h3>Carga semanal</h3>
+
+<p>{{ weekly_load }}</p>
+
+<hr>
+
+<h3>Entrenamientos</h3>
+
+<table class="styled-table">
+
+<tr>
+<th>Semana</th>
+<th>Tipo</th>
+<th>Duración</th>
+<th>RPE</th>
+</tr>
+
+{% for s in sessions %}
+
+<tr>
+<td>{{ s.week }}</td>
+<td>{{ s.type }}</td>
+<td>{{ s.duration }}</td>
+<td>{{ s.rpe }}</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+<br>
+
+<a href="{{ url_for('athlete.connect_strava') }}">
+Conectar Strava
+</a>
+
+<br><br>
+
+<a href="{{ url_for('athlete.sync_strava') }}">
+Sincronizar entrenamientos
+</a>
+
+</div>
+
+{% endblock %}

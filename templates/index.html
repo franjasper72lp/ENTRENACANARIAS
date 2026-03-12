@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>EntrenaCanarias | Entrenamiento Trail y Ultra</title>
+    <link rel="icon" type="image/x-icon" href="/static/favicon.ico">
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        .navbar-custom {
+            background: #111;
+            padding: 15px 30px;
+        }
+
+        .navbar-brand-custom {
+            color: #F5A623;
+            font-weight: bold;
+            font-size: 22px;
+            text-decoration: none;
+        }
+
+        .navbar-links a {
+            color: white;
+            margin-left: 20px;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .navbar-links a:hover {
+            color: #F5A623;
+        }
+
+        .btn-start {
+            background: #F5A623;
+            padding: 8px 14px;
+            border-radius: 5px;
+            color: black !important;
+            font-weight: bold;
+        }
+
+        .hero {
+            background-image: url('/static/trail.jpg');
+            background-size: cover;
+            background-position: center;
+            min-height: 650px;
+            color: white;
+        }
+
+        .hero-overlay {
+            background: rgba(0, 0, 0, 0.60);
+            min-height: 650px;
+            display: flex;
+            align-items: center;
+        }
+
+        .section-padding {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .feature-box {
+            padding: 20px;
+        }
+
+        .price-card {
+            border: none;
+            border-radius: 12px;
+        }
+
+        .price-card .card-body {
+            padding: 35px;
+        }
+
+        .cta-final {
+            background: #111;
+            color: white;
+            padding: 70px 20px;
+        }
+
+        .footer {
+            background: #111;
+            color: white;
+            padding: 30px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar-custom d-flex justify-content-between align-items-center">
+    <a href="/" class="navbar-brand-custom d-flex align-items-center text-decoration-none">
+        <img src="/static/logo.png" alt="EntrenaCanarias" style="height:40px; margin-right:10px;">
+        <span style="color:#F5A623; font-weight:bold; font-size:22px;">ENTRENACANARIAS</span>
+    </a>
+
+    <div class="navbar-links">
+        <a href="/">Inicio</a>
+        <a href="/pricing">Planes</a>
+        <a href="/login">Acceso atletas</a>
+        <a href="/register" class="btn-start">Empezar</a>
+    </div>
+</nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-overlay">
+            <div class="container text-center">
+                <h1 class="display-4 fw-bold">Entrenamiento Trail y Ultra personalizado</h1>
+
+                <p class="lead mt-4">
+                    Planes inteligentes con análisis de carga, seguimiento profesional
+                    y sincronización automática para mejorar tu rendimiento.
+                </p>
+
+                <div class="mt-4">
+                    <a href="/register" class="btn btn-success btn-lg me-2">
+                        Empieza ahora
+                    </a>
+
+                    <a href="/login" class="btn btn-outline-light btn-lg">
+                        Ya soy atleta
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BENEFICIOS -->
+    <section class="section-padding">
+        <div class="container text-center">
+            <h2 class="section-title">Por qué entrenar con EntrenaCanarias</h2>
+
+            <div class="row mt-5">
+                <div class="col-md-4">
+                    <div class="feature-box">
+                        <h4>Plan personalizado</h4>
+                        <p>
+                            Entrenamientos adaptados a tu nivel, objetivo
+                            y disponibilidad semanal.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="feature-box">
+                        <h4>Análisis de carga</h4>
+                        <p>
+                            Control de rendimiento mediante métricas avanzadas
+                            y progresión inteligente.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="feature-box">
+                        <h4>Sincronización automática</h4>
+                        <p>
+                            Tus entrenamientos se registran automáticamente
+                            desde Strava y quedan integrados en tu seguimiento.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- COMO FUNCIONA -->
+    <section class="section-padding bg-light">
+        <div class="container text-center">
+            <h2 class="section-title">Cómo funciona</h2>
+
+            <div class="row mt-5">
+                <div class="col-md-3">
+                    <h3>1</h3>
+                    <p>Creas tu cuenta</p>
+                </div>
+
+                <div class="col-md-3">
+                    <h3>2</h3>
+                    <p>Rellenas el formulario del atleta</p>
+                </div>
+
+                <div class="col-md-3">
+                    <h3>3</h3>
+                    <p>Recibes tu plan personalizado</p>
+                </div>
+
+                <div class="col-md-3">
+                    <h3>4</h3>
+                    <p>Entrena y sigue tu progreso</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRECIOS -->
+    <section class="section-padding">
+        <div class="container text-center">
+            <h2 class="section-title">Plan de entrenamiento</h2>
+
+            <div class="row justify-content-center mt-5">
+                <div class="col-md-4">
+                    <div class="card shadow price-card">
+                        <div class="card-body">
+                            <h3>Trail / Ultra</h3>
+                            <h2 class="mt-3">20€ / mes</h2>
+
+                            <p class="mt-4">
+                                ✔ Plan personalizado<br>
+                                ✔ Seguimiento del entrenador<br>
+                                ✔ Análisis de carga<br>
+                                ✔ Sincronización Strava
+                            </p>
+
+                            <a href="/register" class="btn btn-primary mt-3">
+                                Empezar
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA FINAL -->
+    <section class="cta-final text-center">
+        <h2>Empieza hoy tu entrenamiento</h2>
+
+        <p class="mt-3">
+            Únete a EntrenaCanarias y mejora tu rendimiento con un plan adaptado a ti.
+        </p>
+
+        <a href="/register" class="btn btn-success btn-lg mt-3">
+            Crear cuenta
+        </a>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer text-center">
+        <p class="mb-0">© 2026 EntrenaCanarias</p>
+    </footer>
+
+</body>
+</html>

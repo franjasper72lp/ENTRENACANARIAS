@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card">
+
+    <h2>Carreras del Atleta</h2>
+
+    <h3>Añadir Nueva Carrera</h3>
+
+    <form method="POST" action="{{ url_for('coach.add_race', athlete_id=athlete_id) }}">
+    
+
+        <input type="text" name="name" placeholder="Nombre carrera" required>
+        <br><br>
+
+        <input type="date" name="date" required>
+        <br><br>
+
+        <input type="text" name="distance" placeholder="Distancia (km)" required>
+        <br><br>
+
+        <input type="text" name="elevation" placeholder="Desnivel (m+)" required>
+        <br><br>
+
+        <button type="submit">Guardar carrera</button>
+
+    </form>
+
+    <hr><br>
+
+    <h3>Carreras Registradas</h3>
+
+    {% for race in races %}
+    <p>
+        <strong>{{ race.name }}</strong> |
+        {{ race.date }} |
+        {{ race.distance }} km |
+        {{ race.elevation }} m+
+        <br>
+	<a href="{{ url_for('coach.delete_race', race_id=race.id) }}"
+   style="color:#F44336; font-weight:bold;">
+   Eliminar
+</a>
+
+        <a href="{{ url_for('coach.edit_race', race_id=race.id) }}"
+           style="color:#2196F3; font-weight:bold;">
+           Editar
+        </a>
+    </p>
+{% endfor %}
+
+</div>
+{% endblock %}

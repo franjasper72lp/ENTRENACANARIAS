@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card">
+    <h2>Editar Atleta</h2>
+
+    <form method="POST">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <label>Nombre:</label>
+        <input type="text" name="name" value="{{ athlete.name }}" required>
+        <br><br>
+
+        <label>Edad:</label>
+        <input type="number" name="age" value="{{ athlete.age }}">
+        <br><br>
+
+        <label>Peso:</label>
+        <input type="number" step="0.1" name="weight" value="{{ athlete.weight }}">
+        <br><br>
+
+        <label>Altura:</label>
+        <input type="number" step="0.1" name="height" value="{{ athlete.height }}">
+        <br><br>
+
+        <label>Modalidad:</label>
+        <select name="modality">
+            <option value="Asfalto" {% if athlete.modality == "Asfalto" %}selected{% endif %}>Asfalto</option>
+            <option value="Trail" {% if athlete.modality == "Trail" %}selected{% endif %}>Trail</option>
+            <option value="Ultra Trail" {% if athlete.modality == "Ultra Trail" %}selected{% endif %}>Ultra Trail</option>
+        </select>
+
+        <br><br>
+
+        <button type="submit">Guardar Cambios</button>
+
+    </form>
+</div>
+{% endblock %}

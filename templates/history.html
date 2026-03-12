@@ -1,0 +1,285 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="card">
+
+<h2>Historial de Entrenamientos</h2>
+
+<h3>Carga Semanal</h3>
+
+<table class="styled-table">
+
+<thead>
+<tr>
+<th>Semana</th>
+<th>Carga Total</th>
+<th>Fase</th>
+</tr>
+</thead>
+
+<tbody>
+
+{% for week, data in weekly_data.items() %}
+
+<tr>
+
+<td>{{ week }}</td>
+
+<td>{{ data.load }}</td>
+
+<td>
+
+{% if data.phase == "BASE" %}
+<span style="color:#4CAF50;font-weight:bold;">BASE</span>
+
+{% elif data.phase == "BUILD" %}
+<span style="color:#2196F3;font-weight:bold;">BUILD</span>
+
+{% elif data.phase == "PEAK" %}
+<span style="color:#FF9800;font-weight:bold;">PEAK</span>
+
+{% elif data.phase == "TAPER" %}
+<span style="color:#F44336;font-weight:bold;">TAPER</span>
+
+{% else %}
+{{ data.phase }}
+
+{% endif %}
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+<br>
+
+<h3>Ratio Aguda/Crónica: {{ ratio }}</h3>
+
+<h3>Estado:
+
+{% if status == "Óptimo" %}
+<span style="color:#4CAF50;">{{ status }}</span>
+
+{% elif status == "Precaución" %}
+<span style="color:#FF9800;">{{ status }}</span>
+
+{% else %}
+<span style="color:#F44336;">{{ status }}</span>
+
+{% endif %}
+
+</h3>
+
+<br>
+<hr>
+<br>
+
+<h3>Gráfico de Carga Semanal</h3>
+
+<canvas id="loadChart"></canvas>
+
+<br><br>
+
+<h3>Performance Management Chart</h3>
+
+<canvas id="pmcChart"></canvas>
+
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+
+const weeks = {{ weekly_data.keys()|list|tojson }};
+const loads = {{ weekly_data.values()|map(attribute='load')|list|tojson }};
+
+const fitness = {{ fitness|tojson }};
+const fatigue = {{ fatigue|tojson }};
+const form = {{ form|tojson }};
+
+
+
+// =======================
+// GRÁFICO CARGA SEMANAL
+// =======================
+
+const ctx = document.getElementById('loadChart');
+
+new Chart(ctx, {
+
+type: 'line',
+
+data: {
+
+labels: weeks,
+
+datasets: [{
+
+label: 'Carga semanal',
+
+data: loads,
+
+borderColor: '#F5A623',
+
+backgroundColor: 'rgba(245,166,35,0.2)',
+
+borderWidth: 3,
+
+tension: 0.3,
+
+fill: true,
+
+pointRadius: 4,
+
+pointBackgroundColor: '#F5A623'
+
+}]
+
+},
+
+options: {
+
+responsive: true,
+
+plugins: {
+
+legend: {
+
+labels: { color: 'white' }
+
+}
+
+},
+
+scales: {
+
+x: {
+
+ticks: { color: 'white' },
+
+grid: { color: 'rgba(255,255,255,0.1)' }
+
+},
+
+y: {
+
+ticks: { color: 'white' },
+
+grid: { color: 'rgba(255,255,255,0.1)' }
+
+}
+
+}
+
+}
+
+});
+
+
+
+// =======================
+// PERFORMANCE CHART PMC
+// =======================
+
+const ctx2 = document.getElementById('pmcChart');
+
+new Chart(ctx2, {
+
+type: 'line',
+
+data: {
+
+labels: weeks,
+
+datasets: [
+
+{
+
+label: 'Fitness (CTL)',
+
+data: fitness,
+
+borderColor: '#4CAF50',
+
+borderWidth: 3,
+
+tension: 0.3
+
+},
+
+{
+
+label: 'Fatigue (ATL)',
+
+data: fatigue,
+
+borderColor: '#F44336',
+
+borderWidth: 3,
+
+tension: 0.3
+
+},
+
+{
+
+label: 'Form (TSB)',
+
+data: form,
+
+borderColor: '#03A9F4',
+
+borderWidth: 3,
+
+tension: 0.3
+
+}
+
+]
+
+},
+
+options: {
+
+responsive: true,
+
+plugins: {
+
+legend: {
+
+labels: { color: 'white' }
+
+}
+
+},
+
+scales: {
+
+x: {
+
+ticks: { color: 'white' }
+
+},
+
+y: {
+
+ticks: { color: 'white' }
+
+}
+
+}
+
+}
+
+});
+
+</script>
+
+{% endblock %}

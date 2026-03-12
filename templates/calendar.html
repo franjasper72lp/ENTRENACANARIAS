@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card">
+    <h2>Mi Calendario de Entrenamiento</h2>
+
+    {% if sessions %}
+        <table class="styled-table">
+            <thead>
+                <tr>
+                    <th>Semana</th>
+                    <th>Sesión</th>
+                    <th>Duración</th>
+                    <th>RPE</th>
+                    <th>Fase</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for s in sessions %}
+                <tr>
+                    <td>{{ s.week }}</td>
+                    <td>{{ s.type }}</td>
+                    <td>{{ s.duration }} min</td>
+                    <td>{{ s.rpe }}</td>
+                    <td>{{ s.phase }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>No tienes sesiones asignadas todavía.</p>
+    {% endif %}
+</div>
+{% endblock %}
